@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Dock } from "@/components/Dock";
+import { LangProvider } from "@/lib/i18n";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -36,10 +37,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className={`${outfit.variable} ${playfair.variable} font-sans antialiased`}>
         <div className="min-h-screen">
-          <Navbar />
-          <main className="pt-16">{children}</main>
-          <Footer />
-          <Dock />
+          <LangProvider>
+            <Navbar />
+            <main className="pt-16">{children}</main>
+            <Footer />
+            <Dock />
+          </LangProvider>
         </div>
       </body>
     </html>

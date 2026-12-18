@@ -2,7 +2,7 @@ import { Check } from "lucide-react";
 import type { PricingTier } from "@/lib/site";
 import { Reveal } from "@/components/Reveal";
 
-export function PricingCard({ tier, index }: { tier: PricingTier; index: number }) {
+export function PricingCard({ tier, index, mostCommon }: { tier: PricingTier; index: number; mostCommon: string }) {
   return (
     <Reveal delay={index * 80}>
       <div
@@ -14,7 +14,7 @@ export function PricingCard({ tier, index }: { tier: PricingTier; index: number 
       >
         {tier.featured ? (
           <span className="absolute -top-3 left-6 rounded-full bg-copper px-3 py-1 text-[10px] font-bold tracking-[0.14em] text-white uppercase">
-            Most Common
+            {mostCommon}
           </span>
         ) : null}
         <h3 className="text-[17px] font-semibold text-ink">{tier.name}</h3>

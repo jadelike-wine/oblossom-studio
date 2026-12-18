@@ -1,23 +1,42 @@
+"use client";
+
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
-import type { Project } from "@/lib/projects";
+import type { DisplayProject } from "@/lib/i18n";
+import { useLang, useT } from "@/lib/i18n";
 import { MockScreen } from "@/components/MockScreen";
 import { Reveal } from "@/components/Reveal";
 import { TechChip } from "@/components/TechChip";
 
-export function ProjectCard({ project, index }: { project: Project; index: number }) {
+export function ProjectCard({ project, index }: { project: DisplayProject; index: number }) {
+  const { lang } = useLang();
+  const t = useT();
+  const catLabel = lang === "zh" ? t.projectsPage.categories[project.category] : project.category;
+  const kindLabel = t.detail.kinds[project.kind] ?? project.kind;
+
   return (
     <Reveal delay={index * 80}>
       <Link
         href={`/projects/${project.slug}`}
         className="group block h-full overflow-hidden rounded-2xl border border-line bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
       >
-        <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-bg-alt p-4">
-          <div className="h-full transition-transform duration-500 group-hover:scale-[1.02]">
-            <MockScreen variant={project.mockup} />
-          </div>
+        <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-bg-alt">
+          {project.screenshot ? (
+            <Image
+              src={project.screenshot}
+              alt={project.title}
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+            />
+          ) : (
+            <div className="h-full p-4 transition-transform duration-500 group-hover:scale-[1.02]">
+              <MockScreen variant={project.mockup} />
+            </div>
+          )}
           <span className="absolute top-3 left-3 rounded-full border border-line bg-card/90 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-ink backdrop-blur-sm">
-            {project.category}
+            {catLabel}
           </span>
           <span className="absolute top-3 right-3 flex items-center gap-1.5">
             {project.liveUrl ? (
@@ -27,7 +46,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
               </span>
             ) : null}
             <span className="rounded-full bg-ink/70 px-2.5 py-1 text-[10px] font-medium tracking-wide text-bg uppercase backdrop-blur-sm">
-              {project.kind}
+              {kindLabel}
             </span>
           </span>
         </div>
@@ -42,8 +61,8 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
             </span>
           </div>
           <div className="mt-4 flex flex-wrap gap-1.5">
-            {project.tech.slice(0, 3).map((t) => (
-              <TechChip key={t} label={t} />
+            {project.tech.slice(0, 3).map((t2) => (
+              <TechChip key={t2} label={t2} />
             ))}
           </div>
         </div>

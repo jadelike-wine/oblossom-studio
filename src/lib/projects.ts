@@ -11,6 +11,7 @@ export type Project = {
   tech: string[];
   mockup: "gallery" | "terminal" | "repo" | "shop" | "news" | "dash";
   liveUrl?: string;
+  screenshot?: string;
   overview: { label: string; value: string }[];
   highlights: { title: string; desc: string }[];
   approach: string;
@@ -18,6 +19,49 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "alloomi",
+    title: "Alloomi",
+    category: "AI",
+    kind: "Client Project",
+    subtitle: "AI digital employee for professional work",
+    description:
+      "An AI digital employee for professional work — currently focused on legal practice: contract review and redlining inside Word, grounded research memos, drafting from team templates and continuous matter follow-up — plus a daily-work layer for meetings, handoffs and progress reporting. Web app plus desktop builds for macOS, Windows and Linux.",
+    duration: "ongoing",
+    stackCount: 5,
+    highlightCount: 4,
+    tech: ["RAG / retrieval", "Word document tooling", "Web + desktop apps", "Self-learning Skills", "Security & privacy controls"],
+    mockup: "dash",
+    liveUrl: "https://alloomi.ai",
+    screenshot: "/screenshots/alloomi.png",
+    overview: [
+      { label: "Status", value: "Live" },
+      { label: "Category", value: "AI / Legal Tech" },
+      { label: "Stack", value: "5 items" },
+      { label: "Highlights", value: "4" },
+    ],
+    highlights: [
+      {
+        title: "Contract review & redlining",
+        desc: "Suggested edits are checked against client instructions and negotiation history, with the rationale for each — then accepted or revised inside the original Word file.",
+      },
+      {
+        title: "Grounded legal research",
+        desc: "Research memos connect every finding to a statute or case and flag facts still to establish; local research sources can be plugged in.",
+      },
+      {
+        title: "Reusable 'Skills'",
+        desc: "Team preferences and working patterns are captured as reusable skills that refine themselves as the team keeps working.",
+      },
+      {
+        title: "Matter follow-up loop",
+        desc: "New drafts, deadlines and client changes are converted into concrete next steps, with key actions always approved by a human.",
+      },
+    ],
+    approach:
+      "The product is framed as an employee, not a chatbot: it keeps context across projects and documents, proactively moves work forward, and routes every consequential action through human approval.",
+    note: "Client project, live at alloomi.ai.",
+  },
   {
     slug: "news-hacker",
     title: "News Hacker",
@@ -32,6 +76,7 @@ export const projects: Project[] = [
     tech: ["Next.js", "Node.js", "Scheduled pipelines", "RSS API", "TypeScript"],
     mockup: "news",
     liveUrl: "https://newshacker.me",
+    screenshot: "/screenshots/newshacker.png",
     overview: [
       { label: "Status", value: "Live" },
       { label: "Category", value: "Web Platform" },
@@ -74,6 +119,7 @@ export const projects: Project[] = [
     tech: ["Headless commerce", "CMS content engine", "Membership app funnel", "SEO & comparison pages", "Analytics & A/B testing"],
     mockup: "dash",
     liveUrl: "https://superpower.com",
+    screenshot: "/screenshots/superpower.png",
     overview: [
       { label: "Status", value: "Live" },
       { label: "Category", value: "Health / SaaS" },
@@ -116,6 +162,7 @@ export const projects: Project[] = [
     tech: ["Shopify theme dev", "Story-driven collections", "Quiz & campaign funnels", "Rewards / membership", "Multi-currency checkout"],
     mockup: "shop",
     liveUrl: "https://kailashenergy.com",
+    screenshot: "/screenshots/kailash.png",
     overview: [
       { label: "Status", value: "Live" },
       { label: "Category", value: "E-commerce" },

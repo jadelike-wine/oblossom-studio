@@ -1,14 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { projects, projectCategories } from "@/lib/projects";
+import { projectCategories } from "@/lib/projects";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/Reveal";
+import { useContent, useT } from "@/lib/i18n";
 
 export function ProjectsGrid() {
   const categories = projectCategories.filter((c) => c !== "All");
   const [active, setActive] = useState<string>("All");
+  const { projects } = useContent();
+  const t = useT();
 
+  const catLabel = (c: string) => (c === "All" ? t.projectsPage.all : t.projectsPage.categories[c] ?? c);
   const visible = active === "All" ? projects : projects.filter((p) => p.category === active);
 
   return (
@@ -29,7 +33,7 @@ export function ProjectsGrid() {
                     : "border-line bg-card text-mute hover:border-copper hover:text-copper"
                 }`}
               >
-                {c}
+                {catLabel(c)}
                 <span className={`text-[11px] ${isActive ? "text-bg/60" : "text-mute/60"}`}>{count}</span>
               </button>
             );
@@ -43,13 +47,9 @@ export function ProjectsGrid() {
           </Reveal>
         ))}
       </div>
-      {visible.length === 0 ? (
-        <p className="py-16 text-center text-[13.5px] text-mute">No projects in this category yet.</p>
-      ) : null}
+      {visible.length === 0 ? <p className="py-16 text-center text-[13.5px] text-mute">{t.projectsPage.empty}</p> : null}
       <Reveal delay={100}>
-        <p className="mt-10 text-center text-[12.5px] text-mute">
-          Items labeled “Personal Project” or “Experimental” are self-built work, not client deliveries.
-        </p>
+        <p className="mt-10 text-center text-[12.5px] text-mute">{t.projectsPage.bottomNote}</p>
       </Reveal>
     </div>
   );
