@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import type { Project } from "@/lib/projects";
 import { MockScreen } from "@/components/MockScreen";
 import { Reveal } from "@/components/Reveal";
@@ -19,8 +19,16 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           <span className="absolute top-3 left-3 rounded-full border border-line bg-card/90 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-ink backdrop-blur-sm">
             {project.category}
           </span>
-          <span className="absolute top-3 right-3 rounded-full bg-ink/70 px-2.5 py-1 text-[10px] font-medium tracking-wide text-bg uppercase backdrop-blur-sm">
-            {project.kind}
+          <span className="absolute top-3 right-3 flex items-center gap-1.5">
+            {project.liveUrl ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-copper px-2.5 py-1 text-[10px] font-medium tracking-wide text-[#faf9f5] uppercase">
+                Live
+                <ExternalLink size={10} />
+              </span>
+            ) : null}
+            <span className="rounded-full bg-ink/70 px-2.5 py-1 text-[10px] font-medium tracking-wide text-bg uppercase backdrop-blur-sm">
+              {project.kind}
+            </span>
           </span>
         </div>
         <div className="p-5">

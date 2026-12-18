@@ -1,4 +1,4 @@
-type Variant = "gallery" | "terminal" | "repo" | "shop";
+type Variant = "gallery" | "terminal" | "repo" | "shop" | "news" | "dash";
 
 const copper = "var(--c-copper)";
 const sage = "var(--c-sage)";
@@ -104,6 +104,72 @@ export function MockScreen({ variant }: { variant: Variant }) {
         <Bar x={24} y={300} w={110} h={9} fill={copper} opacity="0.7" />
         <Bar x={150} y={300} w={80} h={9} fill={line} />
         <Bar x={246} y={300} w={60} h={9} fill={sage} opacity="0.55" />
+      </Window>
+    );
+  }
+
+  if (variant === "news") {
+    return (
+      <Window>
+        <Bar x={24} y={56} w={120} h={12} fill={ink} />
+        {[0, 1, 2, 3].map((i) => (
+          <Bar key={i} x={200 + i * 90} y={54} w={i === 0 ? 70 : 60} h={9} fill={i === 0 ? copper : line} opacity={i === 0 ? 0.8 : 0.9} />
+        ))}
+        {[0, 1, 2, 3, 4].map((r) => (
+          <g key={r}>
+            <rect x="24" y={86 + r * 54} width="430" height="46" rx="8" fill={bgAlt} stroke={line} />
+            <circle cx={48} cy={109 + r * 54} r={10} fill={r % 2 === 0 ? copper : sage} opacity="0.5" />
+            <Bar x={68} y={99 + r * 54} w={180 + ((r * 47) % 90)} h={9} fill={ink} opacity="0.7" />
+            <Bar x={68} y={113 + r * 54} w={110 + ((r * 31) % 70)} h={6} fill={mute} />
+            <Bar x={396} y={104 + r * 54} w={44} h={9} fill={r === 1 ? copper : line} opacity={r === 1 ? 0.8 : 0.9} />
+          </g>
+        ))}
+        <rect x="466" y="86" width="150" height="250" rx="10" fill={bgAlt} stroke={line} />
+        <Bar x={482} y={106} w={90} h={9} fill={ink} opacity="0.7" />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <g key={i}>
+            <Bar x={482} y={136 + i * 34} w={40 + ((i * 53) % 60)} h={8} fill={i === 0 ? copper : line} opacity={i === 0 ? 0.8 : 0.9} />
+            <Bar x={560} y={136 + i * 34} w={30} h={8} fill={mute} />
+          </g>
+        ))}
+      </Window>
+    );
+  }
+
+  if (variant === "dash") {
+    return (
+      <Window>
+        <Bar x={24} y={56} w={130} h={12} fill={ink} />
+        <Bar x={490} y={54} w={106} h={12} fill={copper} opacity="0.8" />
+        <rect x="24" y="86" width="270" height="150" rx="10" fill={bgAlt} stroke={line} />
+        <circle cx={105} cy={161} r={42} fill="none" stroke={sage} strokeWidth="10" opacity="0.6" />
+        <circle cx={105} cy={161} r={42} fill="none" stroke={copper} strokeWidth="10" strokeDasharray="160 264" opacity="0.85" />
+        <Bar x={170} y={120} w={90} h={10} fill={ink} opacity="0.7" />
+        <Bar x={170} y={140} w={70} h={8} fill={mute} />
+        <Bar x={170} y={158} w={80} h={8} fill={mute} />
+        <Bar x={170} y={176} w={60} h={8} fill={sage} opacity="0.55" />
+        <rect x="306" y="86" width="310" height="150" rx="10" fill={bgAlt} stroke={line} />
+        {[0, 1, 2, 3].map((i) => (
+          <rect
+            key={i}
+            x={326 + i * 72}
+            y={196 - [40, 70, 52, 88][i]}
+            width={52}
+            height={[40, 70, 52, 88][i]}
+            rx={6}
+            fill={i === 3 ? copper : i === 1 ? sage : line}
+            opacity={i === 3 || i === 1 ? 0.65 : 0.9}
+          />
+        ))}
+        <line x1="326" y1="198" x2="596" y2="198" stroke={line} />
+        <Bar x={326} y={214} w={150} h={9} fill={ink} opacity="0.6" />
+        {[0, 1, 2].map((r) => (
+          <g key={r}>
+            <rect x="24" y={250 + r * 36} width="592" height="30" rx="8" fill={card} stroke={line} />
+            <Bar x={40} y={262 + r * 36} w={120} h={8} fill={r === 1 ? copper : mute} opacity={r === 1 ? 0.85 : 0.9} />
+            <Bar x={460} y={262 + r * 36} w={120} h={8} fill={r === 2 ? sage : line} opacity={r === 2 ? 0.6 : 0.9} />
+          </g>
+        ))}
       </Window>
     );
   }

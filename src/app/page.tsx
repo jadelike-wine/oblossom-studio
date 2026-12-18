@@ -149,10 +149,10 @@ export default function HomePage() {
             index="02"
             eyebrow="Selected work"
             title="Projects"
-            sub="Work I build and maintain — personal, experimental and open. Each case is labeled honestly; nothing here is presented as a client delivery that isn't one."
+            sub="Client work, personal builds and open experiments — each case is labeled honestly with its real status."
           />
           <div className="grid gap-5 md:grid-cols-2">
-            {projects.map((p, i) => (
+            {projects.slice(0, 6).map((p, i) => (
               <ProjectCard key={p.slug} project={p} index={i} />
             ))}
           </div>

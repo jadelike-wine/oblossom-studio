@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Check, Info } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, Info } from "lucide-react";
 import { projects, bySlug } from "@/lib/projects";
 import { Reveal } from "@/components/Reveal";
 import { MockScreen } from "@/components/MockScreen";
@@ -74,6 +74,17 @@ export default async function ProjectDetailPage({
                 <TechChip key={t} label={t} />
               ))}
             </div>
+            {p.liveUrl ? (
+              <a
+                href={p.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-5 inline-flex items-center gap-2 rounded-full bg-copper px-5 py-2.5 text-[13px] font-semibold text-[#faf9f5] transition-all hover:-translate-y-px hover:shadow-lift"
+              >
+                Visit live site
+                <ArrowUpRight size={14} />
+              </a>
+            ) : null}
           </Reveal>
         </div>
       </div>

@@ -2,14 +2,15 @@ export type Project = {
   slug: string;
   title: string;
   category: "Web" | "AI" | "Automation" | "Open Source";
-  kind: "Personal Project" | "Experimental" | "Open Source";
+  kind: "Personal Project" | "Experimental" | "Open Source" | "Client Project";
   subtitle: string;
   description: string;
   duration: string;
   stackCount: number;
   highlightCount: number;
   tech: string[];
-  mockup: "gallery" | "terminal" | "repo" | "shop";
+  mockup: "gallery" | "terminal" | "repo" | "shop" | "news" | "dash";
+  liveUrl?: string;
   overview: { label: string; value: string }[];
   highlights: { title: string; desc: string }[];
   approach: string;
@@ -17,6 +18,132 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "news-hacker",
+    title: "News Hacker",
+    category: "Web",
+    kind: "Client Project",
+    subtitle: "Tech news aggregation platform",
+    description:
+      "An always-current tech news platform that collects, deduplicates and curates stories across AI, security, products and engineering — with category feeds, trending rankings, search and an RSS endpoint.",
+    duration: "ongoing",
+    stackCount: 5,
+    highlightCount: 4,
+    tech: ["Next.js", "Node.js", "Scheduled pipelines", "RSS API", "TypeScript"],
+    mockup: "news",
+    liveUrl: "https://newshacker.me",
+    overview: [
+      { label: "Status", value: "Live" },
+      { label: "Category", value: "Web Platform" },
+      { label: "Stack", value: "5 items" },
+      { label: "Highlights", value: "4" },
+    ],
+    highlights: [
+      {
+        title: "Multi-source aggregation",
+        desc: "Scheduled collectors pull from many sources, then dedupe and rank so the front page stays signal-rich without manual curation.",
+      },
+      {
+        title: "Category & trending system",
+        desc: "Feeds by topic — AI, crypto, security, programming, product and more — plus a hot list that surfaces the day's momentum.",
+      },
+      {
+        title: "Search & archive",
+        desc: "Full-text search with date-range filtering over the story archive, so old stories stay reachable.",
+      },
+      {
+        title: "RSS distribution",
+        desc: "A public RSS endpoint keeps subscribers in sync and makes the platform easy to integrate anywhere.",
+      },
+    ],
+    approach:
+      "The pipelines run on a schedule, so the site refreshes itself; the interface stays lightweight and mobile-first for reading on the move.",
+    note: "Client project, live at newshacker.me.",
+  },
+  {
+    slug: "superpower-health",
+    title: "Superpower",
+    category: "Web",
+    kind: "Client Project",
+    subtitle: "Health membership & biomarker testing",
+    description:
+      "Marketing and commerce experience for a US health membership: a 100+ biomarker blood test, personalized protocols and AI-assisted health Q&A — with checkout, bundles, gifting and employer plans.",
+    duration: "ongoing",
+    stackCount: 5,
+    highlightCount: 4,
+    tech: ["Headless commerce", "CMS content engine", "Membership app funnel", "SEO & comparison pages", "Analytics & A/B testing"],
+    mockup: "dash",
+    liveUrl: "https://superpower.com",
+    overview: [
+      { label: "Status", value: "Live" },
+      { label: "Category", value: "Health / SaaS" },
+      { label: "Stack", value: "5 items" },
+      { label: "Highlights", value: "4" },
+    ],
+    highlights: [
+      {
+        title: "Conversion-first architecture",
+        desc: "One primary action everywhere: clear pricing cards, proof elements and objection-handling FAQs all route visitors toward starting a membership.",
+      },
+      {
+        title: "Bundles, gifting & employer plans",
+        desc: "Multiple purchase paths — membership only, blood + genome bundles, gifting and B2B employer plans — each with its own checkout flow.",
+      },
+      {
+        title: "SEO-driven comparison content",
+        desc: "Structured 'vs' pages against competing services capture research-stage traffic and feed it into the funnel.",
+      },
+      {
+        title: "Web-to-app funnel",
+        desc: "The marketing site hands off cleanly to the member app, where results, protocols and clinician support live.",
+      },
+    ],
+    approach:
+      "The site is engineered as a funnel: pricing, proof and FAQs are tuned per experiment, and content pages are built for both people and search engines.",
+    note: "Client project, live at superpower.com.",
+  },
+  {
+    slug: "kailash-energy",
+    title: "Kailash Energy",
+    category: "Web",
+    kind: "Client Project",
+    subtitle: "Cross-border DTC e-commerce",
+    description:
+      "A Shopify storefront for Himalayan and Tibetan spiritual goods — jewelry, ritual objects and offerings — built around narrative merchandising, campaign pages and a rewards program.",
+    duration: "ongoing",
+    stackCount: 5,
+    highlightCount: 4,
+    tech: ["Shopify theme dev", "Story-driven collections", "Quiz & campaign funnels", "Rewards / membership", "Multi-currency checkout"],
+    mockup: "shop",
+    liveUrl: "https://kailashenergy.com",
+    overview: [
+      { label: "Status", value: "Live" },
+      { label: "Category", value: "E-commerce" },
+      { label: "Stack", value: "5 items" },
+      { label: "Highlights", value: "4" },
+    ],
+    highlights: [
+      {
+        title: "Narrative merchandising",
+        desc: "Products are organized not just by category but by material story and intention — 'Material Poetry', 'Calling' — which guides discovery and lifts basket size.",
+      },
+      {
+        title: "Interactive quiz funnel",
+        desc: "A 'what is your mantra' quiz personalizes the shop and converts first-time visitors into collections shoppers.",
+      },
+      {
+        title: "Campaign & add-on offers",
+        desc: "Seasonal offers and ritual add-ons (butter lamps, prayer flags) ride on top of any purchase, structured for repeat engagement.",
+      },
+      {
+        title: "Rewards & content layer",
+        desc: "A membership rewards program plus story and soundscape content keeps the brand alive between purchases.",
+      },
+    ],
+    approach:
+      "Merchandising leads with story, not category trees: material, intention and ritual context shape the browsing path end to end.",
+    note: "Client project, live at kailashenergy.com.",
+  },
   {
     slug: "ai-media-studio",
     title: "AI Media Studio",
