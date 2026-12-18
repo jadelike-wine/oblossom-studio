@@ -1,0 +1,45 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import type { Project } from "@/lib/projects";
+import { MockScreen } from "@/components/MockScreen";
+import { Reveal } from "@/components/Reveal";
+import { TechChip } from "@/components/TechChip";
+
+export function ProjectCard({ project, index }: { project: Project; index: number }) {
+  return (
+    <Reveal delay={index * 80}>
+      <Link
+        href={`/projects/${project.slug}`}
+        className="group block h-full overflow-hidden rounded-2xl border border-line bg-card shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+      >
+        <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-bg-alt p-4">
+          <div className="h-full transition-transform duration-500 group-hover:scale-[1.02]">
+            <MockScreen variant={project.mockup} />
+          </div>
+          <span className="absolute top-3 left-3 rounded-full border border-line bg-card/90 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-ink backdrop-blur-sm">
+            {project.category}
+          </span>
+          <span className="absolute top-3 right-3 rounded-full bg-ink/70 px-2.5 py-1 text-[10px] font-medium tracking-wide text-bg uppercase backdrop-blur-sm">
+            {project.kind}
+          </span>
+        </div>
+        <div className="p-5">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h3 className="text-[16px] font-semibold text-ink">{project.title}</h3>
+              <p className="mt-1 text-[12.5px] text-mute">{project.subtitle}</p>
+            </div>
+            <span className="mt-0.5 text-mute transition-all group-hover:translate-x-0.5 group-hover:text-copper">
+              <ArrowUpRight size={16} />
+            </span>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {project.tech.slice(0, 3).map((t) => (
+              <TechChip key={t} label={t} />
+            ))}
+          </div>
+        </div>
+      </Link>
+    </Reveal>
+  );
+}

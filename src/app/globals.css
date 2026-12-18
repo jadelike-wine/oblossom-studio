@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --c-bg: #faf9f5;
+  --c-bg-alt: #f2f0ea;
+  --c-card: #ffffff;
+  --c-line: #e6e3da;
+  --c-ink: #211f1c;
+  --c-mute: #6f6a60;
+  --c-copper: #b07d56;
+  --c-copper-deep: #8f6242;
+  --c-sage: #3d6b5e;
+  --c-sage-soft: #5a9e8c;
+  --shadow-soft: 0 1px 2px rgba(33, 31, 28, 0.04), 0 8px 24px rgba(33, 31, 28, 0.06);
+  --shadow-lift: 0 2px 4px rgba(33, 31, 28, 0.05), 0 16px 40px rgba(33, 31, 28, 0.1);
+}
+
+.dark {
+  --c-bg: #0c0c0e;
+  --c-bg-alt: #141417;
+  --c-card: #17171a;
+  --c-line: hsla(27, 46%, 60%, 0.16);
+  --c-ink: #f5f3ee;
+  --c-mute: #9a948a;
+  --c-copper: #c8956c;
+  --c-copper-deep: #d4a882;
+  --c-sage: #5a9e8c;
+  --c-sage-soft: #3d6b5e;
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.5), 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+@theme inline {
+  --font-sans: var(--font-outfit), "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --color-bg: var(--c-bg);
+  --color-bg-alt: var(--c-bg-alt);
+  --color-card: var(--c-card);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-mute: var(--c-mute);
+  --color-copper: var(--c-copper);
+  --color-copper-deep: var(--c-copper-deep);
+  --color-sage: var(--c-sage);
+  --color-sage-soft: var(--c-sage-soft);
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lift: var(--shadow-lift);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--c-bg);
+  color: var(--c-ink);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--c-copper) 30%, transparent);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
