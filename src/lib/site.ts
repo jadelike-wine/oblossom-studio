@@ -4,7 +4,7 @@ export const site = {
   tagline: "Independent Digital Studio",
   slogan: "From Ideas to Digital Products.",
   heroSub: "We design and build digital experiences, AI-powered applications and software solutions.",
-  email: "hello@oblossom.xyz",
+  email: "info@oblossom.xyz",
   github: "https://github.com/oblossom",
   githubLabel: "@oblossom",
   nav: [
