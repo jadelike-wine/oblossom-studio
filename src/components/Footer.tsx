@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, Github, MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { site } from "@/lib/site";
 import { BlossomMark } from "@/components/Logo";
 
@@ -42,17 +42,6 @@ export function Footer() {
                 >
                   <Mail size={14} className="text-copper" />
                   {site.email}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={site.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 text-[13.5px] text-ink/80 transition-colors hover:text-copper"
-                >
-                  <Github size={14} className="text-copper" />
-                  {site.githubLabel}
                 </a>
               </li>
               <li>

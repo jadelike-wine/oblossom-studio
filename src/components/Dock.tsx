@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUp, Github, Mail } from "lucide-react";
+import { ArrowUp, Mail } from "lucide-react";
 import { site } from "@/lib/site";
 
 export function Dock() {
@@ -25,15 +25,6 @@ export function Dock() {
           <ArrowUp size={17} />
         </button>
       ) : null}
-      <a
-        href={site.github}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="GitHub"
-        className="flex size-11 items-center justify-center rounded-full border border-line bg-card text-mute shadow-soft transition-all hover:text-copper"
-      >
-        <Github size={17} />
-      </a>
       <a
         href={`mailto:${site.email}`}
         aria-label="Email"

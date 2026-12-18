@@ -5,8 +5,6 @@ export const site = {
   slogan: "From Ideas to Digital Products.",
   heroSub: "We design and build digital experiences, AI-powered applications and software solutions.",
   email: "info@oblossom.xyz",
-  github: "https://github.com/oblossom",
-  githubLabel: "@oblossom",
   nav: [
     { label: "Home", href: "/" },
     { label: "Services", href: "/#services" },

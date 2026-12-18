@@ -263,18 +263,6 @@ export default function HomePage() {
                       <p className="text-[14px] font-medium text-ink">{site.email}</p>
                     </div>
                   </a>
-                  <a
-                    href={site.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-3 rounded-xl border border-line bg-card p-4 shadow-soft transition-colors hover:border-copper"
-                  >
-                    <GitFork size={17} className="text-copper" />
-                    <div>
-                      <p className="text-[12px] text-mute">GitHub</p>
-                      <p className="text-[14px] font-medium text-ink">{site.githubLabel}</p>
-                    </div>
-                  </a>
                   <div className="flex items-center gap-3 rounded-xl border border-line bg-card p-4 shadow-soft">
                     <Terminal size={17} className="text-sage" />
                     <div>

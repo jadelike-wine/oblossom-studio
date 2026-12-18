@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Check, Github, Mail, ShieldCheck } from "lucide-react";
+import { Check, GitCommit, Mail, ShieldCheck } from "lucide-react";
 import { site } from "@/lib/site";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -45,7 +45,7 @@ const promises = [
     desc: "Work advances milestone by milestone. Each stage is confirmed before the next one starts; progress is never a black box.",
   },
   {
-    icon: Github,
+    icon: GitCommit,
     title: "Complete source handover",
     desc: "All code, all docs, all access. No proprietary lock-in: the project is yours from the first commit.",
   },
@@ -119,18 +119,6 @@ export default function ContactPage() {
                   <div>
                     <p className="text-[11.5px] text-mute">Email</p>
                     <p className="text-[13.5px] font-medium text-ink">{site.email}</p>
-                  </div>
-                </a>
-                <a
-                  href={site.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-3 rounded-xl border border-line bg-card p-4 shadow-soft transition-colors hover:border-copper"
-                >
-                  <Github size={16} className="shrink-0 text-copper" />
-                  <div>
-                    <p className="text-[11.5px] text-mute">GitHub</p>
-                    <p className="text-[13.5px] font-medium text-ink">{site.githubLabel}</p>
                   </div>
                 </a>
               </div>
