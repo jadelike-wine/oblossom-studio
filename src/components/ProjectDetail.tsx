@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowUpRight, Check, Info } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
-import { MockScreen } from "@/components/MockScreen";
 import { TechChip } from "@/components/TechChip";
 import { useContent, useT } from "@/lib/i18n";
 
@@ -81,21 +80,20 @@ export function ProjectDetail({ slug }: { slug: string }) {
         <Reveal>
           <div className="overflow-hidden rounded-2xl border border-line bg-card p-3 shadow-soft">
             <div className="overflow-hidden rounded-xl">
-              {p.screenshot ? (
-                <div className="relative aspect-[16/10]">
-                  <Image
-                    src={p.screenshot}
-                    alt={p.title}
-                    fill
-                    priority
-                    sizes="(min-width: 768px) 90vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-              ) : (
-                <MockScreen variant={p.mockup} />
-              )}
+              <div className="relative aspect-[16/10]">
+                <Image
+                  src={p.cover}
+                  alt={p.coverAlt}
+                  fill
+                  priority
+                  sizes="(min-width: 768px) 90vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
+            {p.coverKind === "concept" ? (
+              <p className="px-1.5 pt-3 pb-1 text-[11.5px] leading-relaxed text-mute">{d.conceptCoverNote}</p>
+            ) : null}
           </div>
         </Reveal>
 

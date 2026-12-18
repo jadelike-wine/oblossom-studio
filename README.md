@@ -40,5 +40,7 @@ files; verify before launch that CF clean-URL resolution matches (`/about` → `
 
 - Typography: Outfit (body) + Playfair Display (display), loaded via `next/font`.
 - Palette: warm off-white / copper / sage, light + dark themes (toggle persisted in localStorage).
-- Project "screenshots" are original inline SVG wireframes (`src/components/MockScreen.tsx`),
-  not photographic assets — theme-aware and free to swap for real screenshots later.
+- Every project has a 16:10 cover image. The four client cases use real screenshots from
+  `public/screenshots/`; projects without a product screenshot use AI-generated concept
+  artwork from `public/covers/`. Set `coverKind: "concept"` in `src/lib/projects.ts`
+  (and the Chinese mirror in `src/lib/i18n.tsx`) to label artwork as a concept cover.

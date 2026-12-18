@@ -9,9 +9,10 @@ export type Project = {
   stackCount: number;
   highlightCount: number;
   tech: string[];
-  mockup: "gallery" | "terminal" | "repo" | "shop" | "news" | "dash";
+  cover: string;
+  coverAlt: string;
+  coverKind: "screenshot" | "concept";
   liveUrl?: string;
-  screenshot?: string;
   overview: { label: string; value: string }[];
   highlights: { title: string; desc: string }[];
   approach: string;
@@ -31,9 +32,10 @@ export const projects: Project[] = [
     stackCount: 5,
     highlightCount: 4,
     tech: ["RAG / retrieval", "Word document tooling", "Web + desktop apps", "Self-learning Skills", "Security & privacy controls"],
-    mockup: "dash",
+    cover: "/screenshots/alloomi.png",
+    coverAlt: "Alloomi homepage with its blue-to-peach gradient and AI digital employee hero",
+    coverKind: "screenshot",
     liveUrl: "https://alloomi.ai",
-    screenshot: "/screenshots/alloomi.png",
     overview: [
       { label: "Status", value: "Live" },
       { label: "Category", value: "AI / Legal Tech" },
@@ -74,9 +76,10 @@ export const projects: Project[] = [
     stackCount: 5,
     highlightCount: 4,
     tech: ["Next.js", "Node.js", "Scheduled pipelines", "RSS API", "TypeScript"],
-    mockup: "news",
+    cover: "/screenshots/newshacker.png",
+    coverAlt: "News Hacker homepage showing a feed of aggregated tech stories with category filters",
+    coverKind: "screenshot",
     liveUrl: "https://newshacker.me",
-    screenshot: "/screenshots/newshacker.png",
     overview: [
       { label: "Status", value: "Live" },
       { label: "Category", value: "Web Platform" },
@@ -117,9 +120,10 @@ export const projects: Project[] = [
     stackCount: 5,
     highlightCount: 4,
     tech: ["Headless commerce", "CMS content engine", "Membership app funnel", "SEO & comparison pages", "Analytics & A/B testing"],
-    mockup: "dash",
+    cover: "/screenshots/superpower.png",
+    coverAlt: "Superpower website hero showing blood test tubes in snow beside a holiday membership offer",
+    coverKind: "screenshot",
     liveUrl: "https://superpower.com",
-    screenshot: "/screenshots/superpower.png",
     overview: [
       { label: "Status", value: "Live" },
       { label: "Category", value: "Health / SaaS" },
@@ -160,9 +164,10 @@ export const projects: Project[] = [
     stackCount: 5,
     highlightCount: 4,
     tech: ["Shopify theme dev", "Story-driven collections", "Quiz & campaign funnels", "Rewards / membership", "Multi-currency checkout"],
-    mockup: "shop",
+    cover: "/screenshots/kailash.png",
+    coverAlt: "Kailash Energy storefront hero showing a Himalayan weaver at a loom",
+    coverKind: "screenshot",
     liveUrl: "https://kailashenergy.com",
-    screenshot: "/screenshots/kailash.png",
     overview: [
       { label: "Status", value: "Live" },
       { label: "Category", value: "E-commerce" },
@@ -203,7 +208,9 @@ export const projects: Project[] = [
     stackCount: 6,
     highlightCount: 4,
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "LLM APIs", "PostgreSQL"],
-    mockup: "gallery",
+    cover: "/covers/ai-media-studio.jpg",
+    coverAlt: "Concept artwork — frosted glass panels in copper, rose and sage light on an ivory plinth",
+    coverKind: "concept",
     overview: [
       { label: "Status", value: "Active" },
       { label: "Category", value: "AI Platform" },
@@ -244,7 +251,9 @@ export const projects: Project[] = [
     stackCount: 5,
     highlightCount: 4,
     tech: ["TypeScript", "Node.js", "CLI", "LLM APIs", "GitHub Actions"],
-    mockup: "terminal",
+    cover: "/covers/ai-dev-tools.jpg",
+    coverAlt: "Concept artwork — an ivory kinetic sculpture linked by copper rods and a sage wire loop",
+    coverKind: "concept",
     overview: [
       { label: "Status", value: "Experimental" },
       { label: "Category", value: "Tooling" },
@@ -285,7 +294,9 @@ export const projects: Project[] = [
     stackCount: 5,
     highlightCount: 4,
     tech: ["TypeScript", "Python", "Shell", "CI/CD", "Docs"],
-    mockup: "repo",
+    cover: "/covers/open-source.jpg",
+    coverAlt: "Concept artwork — a mobile of thin copper rings and sage glass beads in balanced orbit",
+    coverKind: "concept",
     overview: [
       { label: "Status", value: "Ongoing" },
       { label: "Category", value: "Open Source" },
@@ -326,7 +337,9 @@ export const projects: Project[] = [
     stackCount: 5,
     highlightCount: 4,
     tech: ["Next.js", "TypeScript", "Stripe", "i18n", "Cloudflare Pages"],
-    mockup: "shop",
+    cover: "/covers/cross-border-commerce.jpg",
+    coverAlt: "Concept artwork — an ivory globe, wrapped parcels and a copper ribbon",
+    coverKind: "concept",
     overview: [
       { label: "Duration", value: "6 weeks" },
       { label: "Category", value: "E-commerce" },

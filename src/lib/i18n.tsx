@@ -17,9 +17,10 @@ export type DisplayProject = {
   stackCount: number;
   highlightCount: number;
   tech: string[];
-  mockup: Project["mockup"];
+  cover: Project["cover"];
+  coverAlt: Project["coverAlt"];
+  coverKind: Project["coverKind"];
   liveUrl?: string;
-  screenshot?: string;
   overview: { label: string; value: string }[];
   highlights: { title: string; desc: string }[];
   approach: string;
@@ -109,6 +110,7 @@ export type UI = {
     sub: string;
     empty: string;
     bottomNote: string;
+    conceptCover: string;
     all: string;
     categories: Record<string, string>;
   };
@@ -124,6 +126,7 @@ export type UI = {
     likeDesc: string;
     startCta: string;
     visit: string;
+    conceptCoverNote: string;
     kinds: Record<string, string>;
   };
   notFound: { label: string; title: string; desc: string; back: string };
@@ -166,7 +169,7 @@ const uiEn: UI = {
       { v: "48h", l: "response time" },
     ],
     liveName: "AI MEDIA STUDIO",
-    liveLabel: "Live project",
+    liveLabel: "Active project",
   },
   services: {
     eyebrow: "What I do",
@@ -324,7 +327,8 @@ const uiEn: UI = {
     title: "Projects",
     sub: "Everything here is work I have actually built. Personal and experimental work is labeled plainly — no case is presented as a client delivery unless it is one.",
     empty: "No projects in this category yet.",
-    bottomNote: "Items labeled “Personal Project” or “Experimental” are self-built work, not client deliveries.",
+    bottomNote: "Items labeled “Personal Project” or “Experimental” are self-built work, not client deliveries. Concept covers are AI-generated artwork, not product screenshots.",
+    conceptCover: "Concept cover",
     all: "All",
     categories: { Web: "Web", AI: "AI", Automation: "Automation", "Open Source": "Open Source" },
   },
@@ -340,6 +344,7 @@ const uiEn: UI = {
     likeDesc: "I take on a small number of projects at a time. Start with a scoping conversation — free and no commitment.",
     startCta: "Start a project",
     visit: "Visit live site",
+    conceptCoverNote: "Concept cover — AI-generated artwork, not a product screenshot.",
     kinds: {
       "Personal Project": "Personal Project",
       Experimental: "Experimental",
@@ -550,7 +555,8 @@ const uiZh: UI = {
     title: "案例",
     sub: "这里每一项都是真实构建的作品。个人与实验性工作都如实标注——没有案例被包装成客户交付，除非它真的是。",
     empty: "该分类暂时没有案例。",
-    bottomNote: "标注为“个人项目”或“实验性”的是自研工作，非客户交付。",
+    bottomNote: "标注为“个人项目”或“实验性”的是自研工作，非客户交付。概念封面为 AI 生成的意境图，并非产品截图。",
+    conceptCover: "概念封面",
     all: "全部",
     categories: { Web: "Web", AI: "AI", Automation: "自动化", "Open Source": "开源" },
   },
@@ -566,6 +572,7 @@ const uiZh: UI = {
     likeDesc: "我同时只接少量项目。从一次评估对话开始——免费，无承诺。",
     startCta: "开始项目",
     visit: "访问线上站点",
+    conceptCoverNote: "概念封面：AI 生成的意境图，并非产品截图。",
     kinds: {
       "Personal Project": "个人项目",
       Experimental: "实验性",
@@ -715,9 +722,10 @@ const projectsZh: DisplayProject[] = [
     stackCount: 5,
     highlightCount: 4,
     tech: ["检索增强（RAG）", "Word 文档处理", "Web + 桌面端", "自学习技能（Skills）", "安全与隐私控制"],
-    mockup: "dash",
+    cover: "/screenshots/alloomi.png",
+    coverAlt: "Alloomi 官网首页——蓝橙渐变背景与 AI 数字员工主视觉",
+    coverKind: "screenshot",
     liveUrl: "https://alloomi.ai",
-    screenshot: "/screenshots/alloomi.png",
     overview: [
       { label: "状态", value: "已上线" },
       { label: "类别", value: "AI · 法律科技" },
@@ -757,9 +765,10 @@ const projectsZh: DisplayProject[] = [
     stackCount: 5,
     highlightCount: 4,
     tech: ["Next.js", "Node.js", "定时管线", "RSS API", "TypeScript"],
-    mockup: "news",
+    cover: "/screenshots/newshacker.png",
+    coverAlt: "News Hacker 首页——带分类筛选的科技新闻聚合信息流",
+    coverKind: "screenshot",
     liveUrl: "https://newshacker.me",
-    screenshot: "/screenshots/newshacker.png",
     overview: [
       { label: "状态", value: "已上线" },
       { label: "类别", value: "Web 平台" },
@@ -799,9 +808,10 @@ const projectsZh: DisplayProject[] = [
     stackCount: 5,
     highlightCount: 4,
     tech: ["无头商务", "CMS 内容引擎", "会员 App 漏斗", "SEO 与对比页", "分析与 A/B 实验"],
-    mockup: "dash",
+    cover: "/screenshots/superpower.png",
+    coverAlt: "Superpower 官网主视觉——雪地中的血检试管与节日会员优惠",
+    coverKind: "screenshot",
     liveUrl: "https://superpower.com",
-    screenshot: "/screenshots/superpower.png",
     overview: [
       { label: "状态", value: "已上线" },
       { label: "类别", value: "健康 / SaaS" },
@@ -841,9 +851,10 @@ const projectsZh: DisplayProject[] = [
     stackCount: 5,
     highlightCount: 4,
     tech: ["Shopify 主题开发", "叙事化商品集合", "测验与活动漏斗", "会员奖励", "多币种结账"],
-    mockup: "shop",
+    cover: "/screenshots/kailash.png",
+    coverAlt: "Kailash Energy 店铺首页——喜马拉雅织女与织机主视觉",
+    coverKind: "screenshot",
     liveUrl: "https://kailashenergy.com",
-    screenshot: "/screenshots/kailash.png",
     overview: [
       { label: "状态", value: "已上线" },
       { label: "类别", value: "电商" },
@@ -882,7 +893,9 @@ const projectsZh: DisplayProject[] = [
     stackCount: 6,
     highlightCount: 4,
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "LLM APIs", "PostgreSQL"],
-    mockup: "gallery",
+    cover: "/covers/ai-media-studio.jpg",
+    coverAlt: "概念封面——暖象牙台面上铜、玫瑰与鼠尾草色的磨砂玻璃板",
+    coverKind: "concept",
     overview: [
       { label: "状态", value: "进行中" },
       { label: "类别", value: "AI 平台" },
@@ -921,7 +934,9 @@ const projectsZh: DisplayProject[] = [
     stackCount: 5,
     highlightCount: 4,
     tech: ["TypeScript", "Node.js", "CLI", "LLM APIs", "GitHub Actions"],
-    mockup: "terminal",
+    cover: "/covers/ai-dev-tools.jpg",
+    coverAlt: "概念封面——铜杆与灰绿线圈连接的象牙色动态机械雕塑",
+    coverKind: "concept",
     overview: [
       { label: "状态", value: "实验性" },
       { label: "类别", value: "工具" },
@@ -960,7 +975,9 @@ const projectsZh: DisplayProject[] = [
     stackCount: 5,
     highlightCount: 4,
     tech: ["TypeScript", "Python", "Shell", "CI/CD", "Docs"],
-    mockup: "repo",
+    cover: "/covers/open-source.jpg",
+    coverAlt: "概念封面——铜环与灰绿玻璃珠构成的平衡星图吊饰",
+    coverKind: "concept",
     overview: [
       { label: "状态", value: "进行中" },
       { label: "类别", value: "开源" },
@@ -999,7 +1016,9 @@ const projectsZh: DisplayProject[] = [
     stackCount: 5,
     highlightCount: 4,
     tech: ["Next.js", "TypeScript", "Stripe", "i18n", "Cloudflare Pages"],
-    mockup: "shop",
+    cover: "/covers/cross-border-commerce.jpg",
+    coverAlt: "概念封面——象牙色地球仪、纸包包裹与铜色缎带",
+    coverKind: "concept",
     overview: [
       { label: "周期", value: "6 周" },
       { label: "类别", value: "电商" },

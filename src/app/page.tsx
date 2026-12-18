@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Sparkles, Terminal, GitFork, Zap, Layers, Bot, Plug } from "lucide-react";
 import { site } from "@/lib/site";
 import { Reveal } from "@/components/Reveal";
@@ -9,7 +10,6 @@ import { ServiceCard } from "@/components/ServiceCard";
 import { ProjectCard } from "@/components/ProjectCard";
 import { PricingCard } from "@/components/PricingCard";
 import { FaqAccordion } from "@/components/Faq";
-import { MockScreen } from "@/components/MockScreen";
 import { ContactForm } from "@/components/ContactForm";
 import { useContent, useT } from "@/lib/i18n";
 
@@ -18,6 +18,7 @@ const whyIcons = [Zap, Bot, Sparkles, GitFork];
 export default function HomePage() {
   const t = useT();
   const { services, pricing, faqs, projects } = useContent();
+  const heroProject = projects.find((p) => p.slug === "ai-media-studio") ?? projects[0];
 
   return (
     <>
@@ -73,8 +74,15 @@ export default function HomePage() {
           <Reveal delay={200} className="hidden md:block">
             <div className="relative">
               <div className="rounded-2xl border border-line bg-card p-3 shadow-lift">
-                <div className="overflow-hidden rounded-xl">
-                  <MockScreen variant="gallery" />
+                <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-bg-alt">
+                  <Image
+                    src={heroProject.cover}
+                    alt={heroProject.coverAlt}
+                    fill
+                    priority
+                    sizes="(min-width: 768px) 45vw, 100vw"
+                    className="object-cover"
+                  />
                 </div>
               </div>
               <div className="absolute -bottom-5 -left-5 rounded-xl border border-line bg-card px-4 py-3 shadow-soft">
